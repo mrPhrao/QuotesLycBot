@@ -14,8 +14,14 @@ BOT_TOKEN = os.getenv("BOT_TOKEN")
 with open("config.json", "r") as f:
     config = json.load(f)
 
-SAKURA_CHAT_ID = config["SAKURA_CHAT_ID"]
 PHRAO_CHAT_ID = config["PHRAO_CHAT_ID"]
+DEBUG = config.get("DEBUG", False)
+
+if DEBUG:
+    SAKURA_CHAT_ID = PHRAO_CHAT_ID
+else:   
+    SAKURA_CHAT_ID = config["SAKURA_CHAT_ID"]
+
 
 bot = telebot.TeleBot(BOT_TOKEN)
 

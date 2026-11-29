@@ -2,5 +2,6 @@
     "CHANNEL" : "@quoteslychse",
     "PHRAO_CHAT_ID": 5209214968,
     "SAKURA_CHAT_ID" : 8855723432,
-    "DAYS" : 7
+    "DAYS" : 7,
+    "DEBUG" : true
 }
