@@ -14,3 +14,9 @@ last_run_log.txt
 #Not conventional tests.py
 #I just test new features there, don't pay attention
 tests.py
+
+# Игнорировать всё содержимое папки reports
+reports/*
+
+# Но НЕ игнорировать файл report_example.json внутри неё
+!reports/report_example.json

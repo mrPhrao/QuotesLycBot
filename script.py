@@ -93,6 +93,7 @@ def build_report_json(messages: list) -> dict:
             "full_author": full_author, 
             "clean_author": clean_author, # (опционально, для отладки)
             "reactions": reactions,
+            "date": message.date,
         })
 
         author_reaction_count[clean_author] = author_reaction_count.get(clean_author, 0) + reactions
@@ -101,7 +102,8 @@ def build_report_json(messages: list) -> dict:
         "quote": q["quote"],
         "clean_author": q["clean_author"],
         "full_author": q["full_author"],
-        "reactions": q["reactions"]}  for q in quotes]
+        "reactions": q["reactions"],
+        "date":q["date"].isoformat()}  for q in quotes]
 
 
     top_quotes_sorted = sorted(quotes, key=lambda x: x["reactions"], reverse=True)

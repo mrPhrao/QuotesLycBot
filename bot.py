@@ -95,8 +95,6 @@ def report(message: telebot.types.Message) -> None:
     logger.log_process(f"Запуск /report от {chat_id}")
     
     try:
-        bot.send_message(chat_id, "Запускаю сбор данных, это займёт немного времени...")
-
         try:
             result = subprocess.run(
                 [sys.executable, "script.py"],
@@ -104,7 +102,6 @@ def report(message: telebot.types.Message) -> None:
                 text=True,
                 timeout=60,  
             )
-            bot.send_message(chat_id, "Сбор данных завершён.")
             logger.log_success("Юзербот (script.py) успешно завершил работу.")
 
         except subprocess.TimeoutExpired:
@@ -114,7 +111,7 @@ def report(message: telebot.types.Message) -> None:
 
         if result.returncode != 0:
             logger.log_error(f"Юзербот упал с ошибкой (code {result.returncode}): {result.stderr}")
-            bot.send_message(chat_id, f"Юзербот упал с ошибкой:\n{result.stderr}")
+            bot.send_message(chat_id, f"Юзербот упал с ошибкой:\n{result.stderr}") 
             return
 
         last_report_file = get_last_report()
@@ -126,7 +123,6 @@ def report(message: telebot.types.Message) -> None:
         logger.log_process(f"Чтение отчета: {last_report_file}")
         report_text = build_message(last_report_file)
 
-        bot.send_message(chat_id, "Отчёт готов:")
         bot.send_message(chat_id, report_text)
 
         try:
@@ -196,4 +192,8 @@ bot.set_my_commands([
 
 bot.delete_webhook(drop_pending_updates=True)
 logger.log_process("Бот запущен. Ожидание команд...")
+try:
+    print("Бот запущен. Ожидание команд...")
+except Exception as e:
+    pass
 bot.infinity_polling()
